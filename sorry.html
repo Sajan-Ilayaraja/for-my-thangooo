@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="#101426">
+    <title>For My Thangooo ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #ff91b5;
+            --white: #fff6fa;
+            --blue: #9dcaff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at 15% 15%, #49304e 0%, transparent 45%),
+                radial-gradient(ellipse at 85% 85%, #183c5c 0%, transparent 45%),
+                #101426;
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            color: white;
+            opacity: .45;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: .15;
+                transform: scale(.7);
+            }
+
+            to {
+                opacity: .8;
+                transform: scale(1.2);
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 410px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            text-align: center;
+            animation: appear .8s ease;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #d4a7c5;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(37px, 10vw, 49px);
+            font-weight: 500;
+            line-height: 1.15;
+        }
+
+        h1 em {
+            color: var(--pink);
+            font-weight: 500;
+        }
+
+        .subtitle {
+            color: #c7c4d6;
+            font-size: 13px;
+            margin-top: 13px;
+            line-height: 1.8;
+        }
+
+        .envelope {
+            width: 135px;
+            height: 100px;
+            margin: 38px auto 32px;
+            background: linear-gradient(145deg, #ffbad0, #f17da8);
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 15px 50px #ff80ad35;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 67.5px solid transparent;
+            border-right: 67.5px solid transparent;
+            border-top: 62px solid #ff8eb4;
+            z-index: 2;
+        }
+
+        .envelope:after {
+            content: '♥';
+            position: absolute;
+            top: 35px;
+            left: 57px;
+            color: white;
+            font-size: 23px;
+            z-index: 3;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .button {
+            border: 0;
+            border-radius: 50px;
+            padding: 15px 29px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .primary {
+            color: #301827;
+            background: linear-gradient(120deg, #ffbad0, #ff82ad);
+            box-shadow: 0 7px 30px #ff82ad35;
+        }
+
+        .primary:active {
+            transform: scale(.95);
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #aaa8bb;
+            margin-top: 19px;
+        }
+
+        .paper {
+            width: 100%;
+            padding: clamp(21px, 5vw, 30px) 21px;
+            border: 1px solid #ffffff1c;
+            border-radius: 23px;
+            background: linear-gradient(145deg, #ffffff13, #ffffff06);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 20px 70px #00000035;
+        }
+
+        .small-heart {
+            color: var(--pink);
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .paper h1 {
+            font-size: clamp(34px, 9vw, 43px);
+        }
+
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            color: var(--pink);
+            font-size: 30px;
+            margin: 13px 0;
+        }
+
+        .letter {
+            font-size: 13px;
+            color: #e5dce9;
+            line-height: 1.9;
+            margin-top: 13px;
+        }
+
+        .letter strong {
+            color: #ffb1cb;
+        }
+
+        .love-line {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: #ffadc8;
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        .kisses {
+            font-size: 23px;
+            line-height: 1.8;
+            margin: 13px 0;
+            letter-spacing: 3px;
+        }
+
+        .divider {
+            width: 50px;
+            height: 1px;
+            background: #ff91b5;
+            margin: 17px auto;
+            opacity: .6;
+        }
+
+        .question-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 8vw, 39px);
+            font-weight: 500;
+            line-height: 1.3;
+            margin: 14px 0;
+        }
+
+        .question-title em {
+            color: var(--pink);
+        }
+
+        .hug {
+            font-size: 36px;
+            margin: 13px 0;
+        }
+
+        .button-arena {
+            height: 66px;
+            width: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        #yes,
+        #no {
+            min-width: 110px;
+            padding: 14px 23px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+        }
+
+        #yes {
+            background: linear-gradient(120deg, #ffbad0, #ff75a5);
+            color: #321b29;
+            box-shadow: 0 5px 25px #ff75a544;
+        }
+
+        #no {
+            background: #283b58;
+            color: #b9d9ff;
+            border: 1px solid #9dcaff55;
+            position: absolute;
+            left: calc(50% + 15px);
+            top: 10px;
+            transition: left .15s, top .15s;
+        }
+
+        #final {
+            display: none;
+            margin-top: 17px;
+            animation: appear .7s ease;
+        }
+
+        #final h1 {
+            color: var(--pink);
+            font-size: 38px;
+        }
+
+        #final p {
+            line-height: 1.9;
+            color: #f6e8f1;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .footer {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #aaa4bb;
+            margin-top: 23px;
+        }
+
+        .float-emoji {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 5;
+            animation: rise 5s linear forwards;
+        }
+
+        @keyframes rise {
+            to {
+                transform: translateY(-110vh) rotate(35deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .paper {
+                padding: 17px 16px;
+            }
+
+            .eyebrow {
+                margin-bottom: 12px;
+            }
+
+            .handwritten {
+                margin: 7px 0;
+            }
+
+            .letter {
+                line-height: 1.7;
+                font-size: 12px;
+            }
+
+            .divider {
+                margin: 10px auto;
+            }
+
+            .kisses {
+                margin: 7px 0;
+            }
+
+            .footer {
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+
+        <!-- PAGE 1 -->
+        <section class="page active" id="page1">
+
+            <p class="eyebrow">A little something for you</p>
+
+            <h1>Hey, my<br><em>favourite person.</em></h1>
+
+            <p class="subtitle">
+                I have something to tell you...<br>
+                And it's straight from my heart.
+            </p>
+
+            <div class="envelope" onclick="openLetter()"></div>
+
+            <button class="button primary" onclick="openLetter()">
+                OPEN MY LETTER ♡
+            </button>
+
+            <p class="hint">Made with love, just for you 💌</p>
+
+        </section>
+
+
+        <!-- PAGE 2 -->
+        <section class="page" id="page2">
+
+            <div class="paper">
+
+                <div class="small-heart">♥</div>
+
+                <p class="eyebrow">A letter from my heart</p>
+
+                <h1>I'm sorry,<br><em>thangooo.</em></h1>
+
+                <p class="handwritten">En chellakutty... 🥺</p>
+
+                <div class="letter">
+
+                    I know I made a mistake, and I'm
+                    genuinely sorry di.
+
+                    <br><br>
+
+                    <strong>Inimel ipdi panna maten di thangooo!</strong>
+
+                    <br><br>
+
+                    I don't want my silly mistakes to
+                    become the reason for your tears.
+
+                    I may not be perfect, but I really
+                    want to be better for you.
+
+                    <br><br>
+
+                    Please di... <strong>Enna manichuru.</strong>
+                    I miss your smile, your love and
+                    all our little moments.
+
+                </div>
+
+                <div class="divider"></div>
+
+                <p class="love-line">I love you. I really, really do.</p>
+
+                <div class="kisses">
+                    😘 💋 😘 💋 😘<br>
+                    ❤️ 🫂 💙 🫂 ❤️
+                </div>
+
+                <button class="button primary" onclick="showQuestion()">
+                    ONE LAST THING... ♡
+                </button>
+
+            </div>
+
+            <p class="footer">WITH ALL MY LOVE · ALWAYS</p>
+
+        </section>
+
+
+        <!-- PAGE 3 -->
+        <section class="page" id="page3">
+
+            <div class="paper">
+
+                <p class="eyebrow">Okay... one last question</p>
+
+                <div class="hug">🥺 🫂 💙</div>
+
+                <h1 class="question-title">
+                    Enna<br><em>manichutiya?</em>
+                </h1>
+
+                <p class="subtitle">
+                    Please say yes, di thangooo...<br>
+                    Your boy is waiting for your answer. ❤️
+                </p>
+
+                <div class="kisses">
+                    😘 💋 ❤️ 💋 😘
+                </div>
+
+                <div class="button-arena" id="arena">
+
+                    <button id="yes" onclick="forgive()">
+                        YES! ❤️
+                    </button>
+
+                    <button id="no">
+                        NO 🙄
+                    </button>
+
+                </div>
+
+                <div id="final">
+
+                    <div class="divider"></div>
+
+                    <h1>YAYYYYY! 🥹</h1>
+
+                    <p>
+                        Thank youuu, my love! ❤️<br>
+                        I promise I'll be better.<br><br>
+
+                        I LOVE YOU SO MUCHHH!<br>
+                        INFINITELY AND ALWAYS! 💗
+                    </p>
+
+                    <div class="kisses">
+                        😘 💋 😘 💋 😘<br>
+                        🫂💙🫂💙🫂
+                    </div>
+
+                    <p class="handwritten">
+                        Forever your boy. ❤️
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="footer">YOU + ME · ALWAYS ♡</p>
+
+        </section>
+
+    </div>
+
+
+    <script>
+
+        // Stars in the background
+        const starContainer = document.getElementById("stars");
+
+        for (let i = 0; i < 45; i++) {
+            const star = document.createElement("span");
+            star.className = "star";
+            star.innerHTML = "✦";
+            star.style.left = Math.random() * 100 + "%";
+            star.style.top = Math.random() * 100 + "%";
+            star.style.fontSize = (6 + Math.random() * 10) + "px";
+            star.style.animationDelay = Math.random() * 3 + "s";
+            starContainer.appendChild(star);
+        }
+
+        // Page navigation
+        function changePage(current, next) {
+            document.getElementById(current).classList.remove("active");
+            document.getElementById(next).classList.add("active");
+        }
+
+        function openLetter() {
+            changePage("page1", "page2");
+        }
+
+        function showQuestion() {
+            changePage("page2", "page3");
+        }
+
+        // Floating hearts and hugs
+        const emojis = ["❤️", "💗", "💙", "😘", "💋", "🫂", "💕"];
+
+        function createLove() {
+            const el = document.createElement("div");
+            el.className = "float-emoji";
+            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.fontSize = (20 + Math.random() * 18) + "px";
+            el.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(el);
+
+            setTimeout(() => el.remove(), 6500);
+        }
+
+        setInterval(createLove, 450);
+
+        // NO button escape
+        const no = document.getElementById("no");
+        const arena = document.getElementById("arena");
+
+        function moveNo() {
+            const maxX = arena.clientWidth - no.offsetWidth;
+            const maxY = arena.clientHeight - no.offsetHeight;
+
+            const x = Math.random() * Math.max(0, maxX);
+            const y = Math.random() * Math.max(0, maxY);
+
+            no.style.left = x + "px";
+            no.style.top = y + "px";
+        }
+
+        no.addEventListener("pointerdown", function (e) {
+            e.preventDefault();
+            moveNo();
+        });
+
+        no.addEventListener("click", function (e) {
+            e.preventDefault();
+            moveNo();
+        });
+
+        // YES button
+        function forgive() {
+            arena.style.display = "none";
+            document.getElementById("final").style.display = "block";
+
+            for (let i = 0; i < 45; i++) {
+                setTimeout(createLove, i * 100);
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
